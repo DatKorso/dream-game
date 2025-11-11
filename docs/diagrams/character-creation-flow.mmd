@@ -1,0 +1,41 @@
+---
+alt: "Character Creation Flow - Interactive character creation system"
+---
+flowchart TB
+    accTitle: Character Creation Flow
+    accDescr: Adaptive character creation system with belief-driven design
+
+    Start([Player Starts Game]) --> ChooseDepth{Choose Depth}
+    
+    ChooseDepth -->|Quick Start| Quick[Quick Creation<br/>5-7 minutes]
+    ChooseDepth -->|Standard| Standard[Standard Creation<br/>15-20 minutes]
+    ChooseDepth -->|Deep Dive| Deep[Deep Dive<br/>30+ minutes]
+    
+    Quick --> Phase1[Phase 1: Awakening<br/>Brief old world scene]
+    Standard --> Phase1
+    Deep --> Phase1Long[Phase 1: Awakening<br/>Full old world scene]
+    
+    Phase1Long --> Phase2
+    Phase1 --> Phase2[Phase 2: Transition<br/>How you arrived]
+    
+    Phase2 --> Phase3[Phase 3: First Breath<br/>Actions define stats]
+    Phase3 --> ExtractTraits[Extract Beliefs/Instincts]
+    
+    ExtractTraits --> Phase4[Phase 4: Defining Moment<br/>Moral choice]
+    Phase4 --> CreateBonds[Establish Bonds]
+    
+    CreateBonds --> Phase5[Phase 5: Identity Crystal<br/>Review & confirm]
+    Phase5 --> Approve{Player Approves?}
+    
+    Approve -->|No| Edit[Edit Details]
+    Edit --> Phase5
+    
+    Approve -->|Yes| StoreChar[Store in Graph DB]
+    StoreChar --> GenOpening[Generate Opening Scene<br/>based on Beliefs]
+    
+    GenOpening --> StartGame([Begin Adventure])
+    
+    style Start fill:#4a90e2
+    style StartGame fill:#4a90e2
+    style Phase4 fill:#e27d60
+    style StoreChar fill:#85dcb0

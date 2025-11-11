@@ -1,0 +1,45 @@
+---
+alt: "NPC Memory System - How NPCs remember and react to player interactions"
+---
+sequenceDiagram
+    accTitle: NPC Memory System Flow
+    accDescr: Sequence showing how NPC memories are stored and retrieved
+
+    participant Player
+    participant AI_GM as AI GM
+    participant NPC
+    participant VectorDB as Vector DB
+    participant GraphDB as Graph DB
+    
+    Player->>AI_GM: "I give gold to beggar Tom"
+    AI_GM->>GraphDB: Query NPC Tom's current state
+    GraphDB-->>AI_GM: Tom (trust: 0, status: poor)
+    
+    AI_GM->>NPC: Process interaction
+    NPC->>NPC: Calculate reaction<br/>(grateful, surprised)
+    
+    NPC->>VectorDB: Store memory entry
+    Note over VectorDB: "Player gave me 100 gold<br/>I feel grateful"
+    
+    NPC->>GraphDB: Update relationship
+    Note over GraphDB: trust: 0 → 30<br/>status: poor → hopeful
+    
+    NPC-->>AI_GM: Generated dialogue
+    AI_GM-->>Player: "Tom's eyes widen. 'Thank you!'"
+    
+    Note over Player,GraphDB: --- 10 days later ---
+    
+    Player->>AI_GM: "I talk to Tom again"
+    AI_GM->>VectorDB: Query Tom's memories about player
+    VectorDB-->>AI_GM: "Player gave gold, grateful"
+    
+    AI_GM->>GraphDB: Query current relationship
+    GraphDB-->>AI_GM: trust: 30, Tom now has shop
+    
+    AI_GM->>NPC: Generate contextual dialogue
+    NPC-->>AI_GM: References past kindness
+    AI_GM-->>Player: "Tom smiles warmly. 'You helped me<br/>start my shop. How can I help you?'"
+    
+    style VectorDB fill:#e8a87c
+    style GraphDB fill:#85dcb0
+    style AI_GM fill:#4a90e2

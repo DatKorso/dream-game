@@ -1,0 +1,54 @@
+---
+alt: "World LOD Materialization - Level-of-detail system for procedural world generation"
+---
+flowchart LR
+    accTitle: World LOD Materialization
+    accDescr: Progressive detail generation as player explores the world
+
+    subgraph Unknown
+        A[Unknown Location]
+    end
+    
+    subgraph Distant
+        B[Name Generated<br/>seed-based]
+        C[Archetype Assigned]
+        D[Rumors Available]
+    end
+    
+    subgraph Medium
+        E[Basic Details]
+        F[Key NPCs Created<br/>Tier 2]
+        G[Factions Instantiated]
+        H[Geography Defined]
+    end
+    
+    subgraph Close
+        I[Full Districts]
+        J[Buildings Generated]
+        K[Minor NPCs<br/>Tier 3]
+        L[Active Quests]
+        M[Events Scheduled]
+    end
+    
+    A -->|Player Hears Rumor| B
+    B --> C
+    C --> D
+    
+    D -->|Player Travels| E
+    E --> F
+    F --> G
+    G --> H
+    
+    H -->|Player Arrives| I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    
+    M -->|Player Explores| N[Dynamic Updates<br/>based on actions]
+    
+    style A fill:#666
+    style B fill:#e8a87c
+    style E fill:#c38d9e
+    style I fill:#85dcb0
+    style N fill:#4a90e2

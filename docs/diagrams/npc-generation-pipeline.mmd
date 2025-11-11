@@ -1,0 +1,45 @@
+---
+alt: "NPC Generation Pipeline - Complete pipeline for procedurally generating NPCs"
+---
+flowchart TB
+    accTitle: NPC Generation Pipeline
+    accDescr: Complete pipeline for procedurally generating NPCs with tier-based detail levels
+
+    Start([Trigger: Need NPC]) --> Context[Determine Context]
+    Context --> Arch[Select Archetype]
+    
+    Arch --> CheckExist{NPC Exists?<br/>seed-based}
+    CheckExist -->|Yes| Load[Load from Graph DB]
+    CheckExist -->|No| GenName[Generate Name]
+    
+    GenName --> Tier{Determine Tier}
+    Tier -->|Major| GenMajor[LLM: Full Generation]
+    Tier -->|Minor| GenMinor[LLM: Basic Generation]
+    Tier -->|Background| GenBG[Template + Random]
+    
+    GenMajor --> CreateCard[Create NPC Card]
+    GenMinor --> CreateCard
+    GenBG --> CreateCard
+    
+    CreateCard --> GenSecrets[Generate Secrets<br/>based on tier]
+    GenSecrets --> GenGoals[Generate Goals]
+    GenGoals --> GenRelations[Create Relationships]
+    
+    GenRelations --> StoreGraph[Store in Graph DB]
+    StoreGraph --> CheckUpgrade{Player Interacts<br/>Frequently?}
+    
+    CheckUpgrade -->|Yes| Upgrade[Upgrade Tier]
+    CheckUpgrade -->|No| Return
+    
+    Upgrade --> EnrichCard[Enrich Details via LLM]
+    EnrichCard --> UpdateGraph[Update Graph DB]
+    
+    Load --> Return([Return NPC to AI GM])
+    UpdateGraph --> Return
+    
+    style Start fill:#4a90e2
+    style Return fill:#4a90e2
+    style GenMajor fill:#e27d60
+    style GenMinor fill:#e27d60
+    style StoreGraph fill:#85dcb0
+    style UpdateGraph fill:#85dcb0
